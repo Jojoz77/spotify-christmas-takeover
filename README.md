@@ -3,12 +3,15 @@
 **Team:** Jinfeng Zhang (individual project)
 
 **One-sentence insight:** The 15 selected Christmas-titled tracks gradually returned to Spotify's Global Top 200 during the 2020 holiday season, reached full chart membership on December 24–26, and dropped to four tracks on December 27.
+## Live Demo
 
-- [Published Observable D3 notebook](https://observablehq.com/@jojoz777/the-christmas-takeover-spotify-global-top-200)
-- [Project report](REPORT.md)
-- [Project proposal](PROPOSAL.md)
-- Presentation video: **[Add your video URL here after uploading the recording.]**
+- [View the Interactive D3 Animation](https://jojoz77.github.io/spotify-christmas-takeover/observable/christmas_takeover_playable.html)
+- [Published Observable D3 Notebook](https://observablehq.com/@jojoz777/the-christmas-takeover-spotify-global-top-200)
+- [Project Report](REPORT.md)
+- [Project Proposal](PROPOSAL.md)
+- Presentation Video: Coming soon
 
+Use the play button or date slider to explore how 15 selected Christmas songs enter and leave the Spotify Global Top 200 between November 1, 2020, and January 7, 2021.
 ## Dataset
 
 Khanh Bui, [Spotify Top 200 Daily Global 2017–2021](https://www.kaggle.com/datasets/c0lydxmas/spotify-top-200-daily-global-2017-2021), Kaggle. License listed by Kaggle: Attribution 3.0 IGO (CC BY 3.0 IGO).
