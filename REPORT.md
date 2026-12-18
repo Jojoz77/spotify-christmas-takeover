@@ -2,6 +2,8 @@
 
 **Jinfeng Zhang | Individual project | CS39579 Data Visualization**
 
+[View the Live Interactive D3 Animation](https://jojoz77.github.io/spotify-christmas-takeover/observable/christmas_takeover_playable.html)
+
 ## 1. Question and Data
 
 For this project, I wanted to find out how Christmas songs become popular again every year. I was curious about when these songs start appearing on the Spotify Global Top 200, whether they enter the chart together or at different times, and how long they remain after Christmas.
