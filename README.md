@@ -1,2 +1,50 @@
-# spotify-christmas-takeover
-A visual analysis of the seasonal rise and fall of Christmas music on Spotify's Global Top 200 using Altair and D3.js.
+# The Christmas Takeover: Spotify Global Top 200
+
+**Team:** Jinfeng Zhang (individual project)
+
+**One-sentence insight:** The 15 selected Christmas-titled tracks gradually returned to Spotify's Global Top 200 during the 2020 holiday season, reached full chart membership on December 24–26, and dropped to four tracks on December 27.
+
+- [Published Observable D3 notebook](https://observablehq.com/@jojoz777/the-christmas-takeover-spotify-global-top-200)
+- [Project report](REPORT.md)
+- [Project proposal](PROPOSAL.md)
+- Presentation video: **[Add your video URL here after uploading the recording.]**
+
+## Dataset
+
+Khanh Bui, [Spotify Top 200 Daily Global 2017–2021](https://www.kaggle.com/datasets/c0lydxmas/spotify-top-200-daily-global-2017-2021), Kaggle. License listed by Kaggle: Attribution 3.0 IGO (CC BY 3.0 IGO).
+
+The raw JSON archive is available on Kaggle. The project uses a daily summary and a smaller processed dataset of 15 selected tracks over 68 days.
+
+## Repository structure
+
+```text
+README.md
+PROPOSAL.md
+REPORT.md
+data/
+    christmas_daily.csv
+    spotify_christmas_animation.csv
+data_preparation/
+    spotify_analysis.ipynb
+altair/
+    spotify_analysis.ipynb
+    christmas_heatmap.html
+    christmas_trends.html
+observable/
+    christmas_takeover.html
+figures/
+    altair_heatmap.png
+    d3_animation.png
+```
+
+The Colab notebook contains both data preparation and Altair visualization code. The same notebook can be placed in both folders, or split into separate preparation and plotting notebooks.
+
+## Reproduce
+
+1. Download the original ZIP archive from Kaggle.
+2. Run the data preparation and Altair cells in the Colab notebook, adjusting the ZIP filename as needed.
+3. Save the processed CSV files to `data/`.
+4. Open the Altair HTML files in a browser, or run the notebook.
+5. Open the published Observable notebook to interact with the D3 animation.
+
+The tag "Christmas" is based on a case-insensitive keyword search in the track title. On-chart and off-chart status means membership in the daily Global Top 200, not total plays or chart rank.

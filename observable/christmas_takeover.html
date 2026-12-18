@@ -1,0 +1,268 @@
+<!doctype html>
+<notebook theme="air">
+  <title>The Christmas Takeover: Spotify Global Top 200</title>
+  <script id="1" type="text/markdown">
+    # The Christmas Takeover: Spotify Global Top 200
+  </script>
+  <script id="2" type="text/x-tsx" pinned="">
+    const data = await FileAttachment("spotify_christmas_animation.csv")
+      .csv({typed: true});
+  </script>
+  <script id="3" type="text/x-tsx" pinned="">
+    display(data.length);
+  </script>
+  <script id="4" type="text/x-tsx" pinned="">
+    display(Inputs.table(data.slice(0, 5)));
+  </script>
+  <script id="5" type="text/x-tsx" pinned="">
+    import * as d3 from "npm:d3@7";
+  </script>
+  <script id="6" type="text/x-tsx" pinned="">
+    const dates = [...new Set(
+      data.map(d => new Date(d.time).toISOString().slice(0, 10))
+    )].sort();
+
+    display(dates.length);
+  </script>
+  <script id="10" type="text/markdown">
+    ## The Rise and Fall of Christmas Music
+
+    This interactive visualization tracks 15 selected Christmas-titled songs from November 1, 2020, to January 7, 2021.
+
+    Each card represents one song. As the date changes, the songs move between the "Off chart" and "On chart" groups based on whether they appeared in Spotify's Global Top 200 on that day.
+
+    Use the slider or play button to explore how Christmas songs gradually enter the chart and quickly disappear after Christmas. Hover over a song to see its details.
+  </script>
+  <script id="7" type="text/x-tsx" pinned="">
+    const animation = (() => {
+
+      // Create the container
+      const root = d3.create("div");
+
+      // Animation controls
+      const controls = root.append("div")
+        .style("display", "flex")
+        .style("align-items", "center")
+        .style("gap", "12px")
+        .style("margin-bottom", "15px");
+
+      const playButton = controls.append("button")
+        .text("▶ Play");
+
+      const slider = controls.append("input")
+        .attr("type", "range")
+        .attr("min", 0)
+        .attr("max", dates.length - 1)
+        .attr("step", 1)
+        .property("value", 0)
+        .style("width", "60%");
+
+      const dateLabel = controls.append("strong");
+
+      // Create SVG
+      const svg = root.append("svg")
+        .attr("viewBox", "0 0 920 650")
+        .style("width", "100%")
+        .style("font-family", "Arial")
+        .style("background", "#fafafa");
+
+      // Off-chart background
+      svg.append("rect")
+        .attr("x", 10)
+        .attr("y", 10)
+        .attr("width", 440)
+        .attr("height", 630)
+        .attr("rx", 12)
+        .attr("fill", "#eeeeee");
+
+      // On-chart background
+      svg.append("rect")
+        .attr("x", 470)
+        .attr("y", 10)
+        .attr("width", 440)
+        .attr("height", 630)
+        .attr("rx", 12)
+        .attr("fill", "#e2f3e8");
+
+      const offTitle = svg.append("text")
+        .attr("x", 230)
+        .attr("y", 35)
+        .attr("text-anchor", "middle")
+        .attr("font-size", 18)
+        .attr("font-weight", "bold")
+        .attr("fill", "#333333");
+
+      const onTitle = svg.append("text")
+        .attr("x", 690)
+        .attr("y", 35)
+        .attr("text-anchor", "middle")
+        .attr("font-size", 18)
+        .attr("font-weight", "bold")
+        .attr("fill", "#16804A");
+
+      let currentIndex = 0;
+      let timer = null;
+
+      // Update the visualization for one date
+      function update(index) {
+
+        currentIndex = index;
+
+        const currentDate = dates[index];
+
+        dateLabel.text(currentDate);
+        slider.property("value", index);
+
+        const dailyData = data.filter(d =>
+          new Date(d.time).toISOString().slice(0, 10)
+          === currentDate
+        );
+
+        const onChart = dailyData.filter(d =>
+          d.status === "On chart"
+        );
+
+        const offChart = dailyData.filter(d =>
+          d.status === "Off chart"
+        );
+
+        offTitle.text(`Off chart (${offChart.length})`);
+        onTitle.text(`On chart (${onChart.length})`);
+
+        // Calculate each song's position
+        const frame = [
+          ...offChart.map((d, i) => ({
+            ...d, x: 20, y: 55 + i * 38
+          })),
+
+          ...onChart.map((d, i) => ({
+            ...d, x: 480, y: 55 + i * 38
+          }))
+        ];
+
+        // Data join with a key function
+        const marks = svg.selectAll("g.song")
+          .data(frame, d => d.id)
+          .join(
+            enter => {
+              const g = enter.append("g")
+                .attr("class", "song");
+
+              g.append("rect")
+                .attr("width", 420)
+                .attr("height", 34)
+                .attr("rx", 6);
+
+              g.append("text")
+                .attr("class", "song-name")
+                .attr("x", 10)
+                .attr("y", 14)
+                .attr("font-size", 11)
+                .attr("font-weight", "bold");
+
+              g.append("text")
+                .attr("class", "artist-name")
+                .attr("x", 10)
+                .attr("y", 27)
+                .attr("font-size", 10);
+
+              g.append("title");
+
+              return g;
+            }
+          );
+
+        // Set card colors
+        marks.select("rect")
+          .attr("fill", d =>
+            d.status === "On chart"
+              ? "#16804A"
+              : "#d0d0d0"
+          );
+
+        // Song labels
+        marks.select(".song-name")
+          .attr("fill", d =>
+            d.status === "On chart"
+              ? "white"
+              : "#222222"
+          )
+          .text(d =>
+            d.name.length > 60
+              ? d.name.slice(0, 57) + "..."
+              : d.name
+          );
+
+        // Artist labels
+        marks.select(".artist-name")
+          .attr("fill", d =>
+            d.status === "On chart"
+              ? "#ffffff"
+              : "#555555"
+          )
+          .text(d => d.artist);
+
+        // Hover tooltip
+        marks.select("title")
+          .text(d =>
+            `${d.name}\n${d.artist}\n${d.status}`
+          );
+
+        // Animated transitions
+        marks.transition()
+          .duration(350)
+          .ease(d3.easeCubicInOut)
+          .attr("transform", d =>
+            `translate(${d.x}, ${d.y})`
+          );
+      }
+
+      // Stop autoplay
+      function stop() {
+        clearInterval(timer);
+        timer = null;
+        playButton.text("▶ Play");
+      }
+
+      // Scrubber interaction
+      slider.on("input", function() {
+        stop();
+        update(+this.value);
+      });
+
+      // Play and pause
+      playButton.on("click", function() {
+
+        if (timer !== null) {
+          stop();
+          return;
+        }
+
+        if (currentIndex === dates.length - 1) {
+          update(0);
+        }
+
+        playButton.text("❚❚ Pause");
+
+        timer = setInterval(() => {
+
+          if (!root.node().isConnected ||
+              currentIndex >= dates.length - 1) {
+            stop();
+          } else {
+            update(currentIndex + 1);
+          }
+
+        }, 500);
+      });
+
+      // Initial frame
+      update(0);
+
+      return root.node();
+
+    })();
+
+    display(animation);
+  </script>
+</notebook>
