@@ -18,6 +18,18 @@ Khanh Bui, [Spotify Top 200 Daily Global 2017–2021](https://www.kaggle.com/dat
 
 The raw JSON archive is available on Kaggle. The project uses a daily summary and a smaller processed dataset of 15 selected tracks over 68 days.
 
+## How to Run the Notebook
+
+1. Download the original ZIP dataset from the Kaggle link above.
+2. Make sure the downloaded file is named `archive.zip`.
+3. Open [spotify_analysis_organized.ipynb](altair/spotify_analysis_organized.ipynb) in Google Colab.
+4. Upload `archive.zip` to the Colab working directory without extracting it.
+5. Select **Runtime → Run all**.
+
+The notebook performs data preparation, data analysis, generates the Altair visualizations, and exports the processed CSV files for the D3 animation.
+
+Only one ZIP file is required.
+
 ## Repository structure
 
 ```text
@@ -28,15 +40,17 @@ data/
     christmas_daily.csv
     spotify_christmas_animation.csv
 data_preparation/
-    spotify_analysis.ipynb
+    spotify_analysis_organized.ipynb
 altair/
-    spotify_analysis.ipynb
+    spotify_analysis_organized.ipynb
     christmas_heatmap.html
     christmas_trends.html
 observable/
     christmas_takeover.html
+    christmas_takeover_playable.html
 figures/
     altair_heatmap.png
+    altair_line_chart.png.png
     d3_animation.png
 ```
 
