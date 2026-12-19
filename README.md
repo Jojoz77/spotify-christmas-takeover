@@ -9,7 +9,7 @@
 - [Published Observable D3 Notebook](https://observablehq.com/@jojoz777/the-christmas-takeover-spotify-global-top-200)
 - [Project Report](REPORT.md)
 - [Project Proposal](PROPOSAL.md)
-- Presentation Video: [Coming soon](https://www.youtube.com/watch?v=erqDmiXN_vk)
+- Presentation Video: https://youtu.be/erqDmiXN_vk?si=fHHSmeRxsJD_QBld
 
 Use the play button or date slider to explore how 15 selected Christmas songs enter and leave the Spotify Global Top 200 between November 1, 2020, and January 7, 2021.
 ## Dataset
