@@ -26,6 +26,10 @@ I made two static visualizations using Altair. My first chart was a line chart s
 
 On December 25, 2020, 59 of the 200 tracks had the word "Christmas" in their titles, representing 29.5% of the chart entries that day. This does not mean that they received 29.5% of the streams, because the count measures tracks, not plays. The line chart is useful because a viewer can immediately see the repeated annual pattern without waiting for an animation.
 
+![Altair line chart showing annual Christmas music trends](figures/altair_line_chart.png.png)
+
+*Annual Christmas music trends in the Spotify Global Top 200, 2017–2021.*
+
 For a more direct comparison with the animation, I created a second Altair visualization: a heatmap of the same 15 selected tracks over the 68-day period. Each row represents a song and each column represents a date. A green rectangle means the song appeared on the chart, and a light gray rectangle means it did not.
 
 <table>
