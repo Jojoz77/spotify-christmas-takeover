@@ -56,12 +56,4 @@ figures/
 
 The Colab notebook contains both data preparation and Altair visualization code. The same notebook can be placed in both folders, or split into separate preparation and plotting notebooks.
 
-## Reproduce
-
-1. Download the original ZIP archive from Kaggle.
-2. Run the data preparation and Altair cells in the Colab notebook, adjusting the ZIP filename as needed.
-3. Save the processed CSV files to `data/`.
-4. Open the Altair HTML files in a browser, or run the notebook.
-5. Open the published Observable notebook to interact with the D3 animation.
-
 The tag "Christmas" is based on a case-insensitive keyword search in the track title. On-chart and off-chart status means membership in the daily Global Top 200, not total plays or chart rank.
